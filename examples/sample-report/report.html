@@ -3,25 +3,26 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="color-scheme" content="dark light"><title>EvalDeck · Synthetic candidate — two intentional regressions</title>
 <style>
-:root { color-scheme: dark; font: 16px/1.65 ui-sans-serif, system-ui, sans-serif; background: #0c1322; color: #e8eef8; }
+:root { color-scheme: light dark; --paper: #f8f7f2; --ink: #202420; --muted: #525950; --rule: #c8ccc2; --link: #294bb7; --panel: #fff; font: 16px/1.65 system-ui, sans-serif; background: var(--paper); color: var(--ink); }
+@media (prefers-color-scheme: dark) { :root { --paper: #181c1d; --ink: #f1f1e9; --muted: #b7beb5; --rule: #454b48; --link: #b1c3ff; --panel: #222627; } }
 * { box-sizing: border-box; } body { max-width: 1060px; margin: auto; padding: 48px 24px 72px; }
-.eyebrow { color: #79e5cd; font: 700 13px ui-monospace, monospace; letter-spacing: .13em; text-transform: uppercase; }
-h1 { margin: 16px 0 8px; font-size: clamp(32px,5vw,54px); letter-spacing: -.04em; line-height: 1.1; }
-h2 { font-size: 20px; margin: 0; overflow-wrap: anywhere; } h3 { font-size: 14px; color: #b7c8de; }
-p { margin: 10px 0; } .metadata, .intro, footer { color: #b7c8de; font-size: 14px; overflow-wrap: anywhere; }
-.metrics { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; margin: 32px 0; }
-.metrics div { padding: 18px; background: #162137; border: 1px solid #2a3b54; border-radius: 14px; }
-.metrics strong { display: block; font-size: 34px; } .metrics span { color: #b7c8de; }
-.case, .comparison { border: 1px solid #2a3b54; background: #111c2e; border-radius: 16px; margin: 20px 0; padding: 24px; }
+.eyebrow { color: var(--link); font: 700 13px ui-monospace, monospace; letter-spacing: .13em; text-transform: uppercase; }
+h1 { margin: 16px 0 8px; font: 400 clamp(32px,5vw,54px)/1.08 "Iowan Old Style", Palatino, Georgia, serif; letter-spacing: -.04em; line-height: 1.1; }
+h2 { font-size: 20px; margin: 0; overflow-wrap: anywhere; } h3 { font-size: 14px; color: var(--muted); }
+p { margin: 10px 0; } .metadata, .intro, footer { color: var(--muted); font-size: 14px; overflow-wrap: anywhere; }
+.metrics { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px; margin: 32px 0; }
+.metrics div { padding: 18px; background: var(--panel); border: 1px solid var(--rule); border-radius: 4px; }
+.metrics strong { display: block; font-size: 34px; } .metrics span { color: var(--muted); }
+.case, .comparison { border: 1px solid var(--rule); background: var(--panel); border-radius: 4px; margin: 20px 0; padding: 24px; }
 .case header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
 .badge { color: #79e5cd; background: #123e38; border-radius: 6px; padding: 3px 10px; font: 700 12px/1.6 ui-monospace, monospace; }
 .fail .badge { color: #ffd092; background: #4b3220; } .error .badge { color: #ffbac5; background: #502835; }
-pre { background: #0b1423; border: 1px solid #263650; padding: 16px; border-radius: 9px; white-space: pre-wrap; overflow-wrap: anywhere; font: 13px/1.6 ui-monospace, monospace; }
-summary { cursor: pointer; color: #9acaff; } summary:focus-visible { outline: 2px solid #9acaff; outline-offset: 5px; }
+pre { background: var(--paper); border: 1px solid var(--rule); padding: 16px; border-radius: 3px; white-space: pre-wrap; overflow-wrap: anywhere; font: 13px/1.6 ui-monospace, monospace; }
+summary { cursor: pointer; color: var(--link); } summary:focus-visible { outline: 2px solid var(--link); outline-offset: 5px; }
 .table-scroll { overflow-x: auto; } table { width: 100%; text-align: left; border-collapse: collapse; font-size: 13px; }
-caption { text-align: left; color: #b7c8de; padding: 12px 0; } th, td { border-top: 1px solid #2a3b54; padding: 10px 12px 10px 0; vertical-align: top; overflow-wrap: anywhere; }
-th { color: #b7c8de; } .error { color: #ffbac5; } footer { margin-top: 30px; }
-@media(max-width:600px) { body { padding: 28px 16px; } .case,.comparison { padding: 18px; } .metrics { gap: 8px; } .metrics div { padding: 12px; } .metrics strong { font-size: 26px; } .metrics span { font-size: 12px; } }
+caption { text-align: left; color: var(--muted); padding: 12px 0; } th, td { border-top: 1px solid var(--rule); padding: 10px 12px 10px 0; vertical-align: top; overflow-wrap: anywhere; }
+th { color: var(--muted); } p.error { color: var(--ink); font-weight: 600; } footer { margin-top: 30px; }
+@media(max-width:600px) { body { padding: 28px 16px; } .case,.comparison { padding: 18px; } .metrics { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; } .metrics div { padding: 12px; } .metrics strong { font-size: 26px; } .metrics span { font-size: 12px; } }
 </style></head><body>
 <div class="eyebrow">EvalDeck / evaluation report</div><h1>Synthetic candidate — two intentional regressions</h1>
 <p class="intro">Provider: replay · Model: offline fixtures · 2026-09-19T01:03:56.274365+00:00</p>
